@@ -1,0 +1,233 @@
+{
+  "datasetUrl": "https://doi.org/10.5281/zenodo.23802853",
+  "codeUrl": "https://github.com/gatjungk/ForEnt-code",
+  "paperUrl": null,
+  "terrain": [
+    {
+      "id": "canva52-a",
+      "title": "Woodland path",
+      "site": "Site 01",
+      "alt": "The Go2 on a leaf-covered woodland path between green shrubs.",
+      "widths": [
+        640,
+        1280,
+        1920
+      ],
+      "imageWidth": 1920,
+      "imageHeight": 1080,
+      "aspectRatio": 1.4533538461538462,
+      "crop": {
+        "width": 151.2819073,
+        "height": 123.1219808,
+        "left": -13.0000795,
+        "top": -11.7481724
+      }
+    },
+    {
+      "id": "canva52-c",
+      "title": "Woodland bank",
+      "site": "Site 02",
+      "alt": "The Go2 beside a sloping woodland bank and exposed tree roots.",
+      "widths": [
+        640,
+        1280,
+        1920
+      ],
+      "imageWidth": 1920,
+      "imageHeight": 1080,
+      "aspectRatio": 1.4533538461538462,
+      "crop": {
+        "width": 150.8787153,
+        "height": 122.7914351,
+        "left": -19.5194674,
+        "top": 0
+      }
+    },
+    {
+      "id": "canva52-e",
+      "title": "Fallen trunk",
+      "site": "Site 03",
+      "alt": "A front view of the Go2 negotiating a fallen tree trunk.",
+      "widths": [
+        640,
+        1280,
+        1920
+      ],
+      "imageWidth": 1920,
+      "imageHeight": 1080,
+      "aspectRatio": 1.4533538461538462,
+      "crop": {
+        "width": 142.4156133,
+        "height": 115.9054381,
+        "left": -7.5203951,
+        "top": 0
+      }
+    },
+    {
+      "id": "canva52-g",
+      "title": "Uneven forest floor",
+      "site": "Site 04",
+      "alt": "A side view of the Go2 above uneven soil and roots beside a tree.",
+      "widths": [
+        640,
+        1280,
+        1600
+      ],
+      "imageWidth": 1600,
+      "imageHeight": 900,
+      "aspectRatio": 1.4533538461538462,
+      "crop": {
+        "width": 122.8704826,
+        "height": 100,
+        "left": 0,
+        "top": 0
+      }
+    },
+    {
+      "id": "canva52-j",
+      "title": "Branches and undergrowth",
+      "site": "Site 05",
+      "alt": "The Go2 facing the camera among crossing branches and undergrowth.",
+      "widths": [
+        640,
+        1280,
+        1920
+      ],
+      "imageWidth": 1920,
+      "imageHeight": 1080,
+      "aspectRatio": 1.4533538461538462,
+      "crop": {
+        "width": 161.5334337,
+        "height": 131.4653688,
+        "left": -25.9164762,
+        "top": -31.4670771
+      }
+    },
+    {
+      "id": "canva52-l",
+      "title": "Open path",
+      "site": "Site 06",
+      "alt": "The Go2 on a broad, open woodland path.",
+      "widths": [
+        640,
+        1280,
+        1600
+      ],
+      "imageWidth": 1600,
+      "imageHeight": 900,
+      "aspectRatio": 1.4533538461538462,
+      "crop": {
+        "width": 122.8703801,
+        "height": 100,
+        "left": -20.3000906,
+        "top": 0
+      }
+    },
+    {
+      "id": "canva52-m",
+      "title": "Low fallen tree",
+      "site": "Site 07",
+      "alt": "The Go2 beneath a low fallen tree and crossing branches.",
+      "widths": [
+        640,
+        1280,
+        1600
+      ],
+      "imageWidth": 1600,
+      "imageHeight": 900,
+      "aspectRatio": 1.4533538461538462,
+      "crop": {
+        "width": 122.870467,
+        "height": 100,
+        "left": 0,
+        "top": 0
+      }
+    },
+    {
+      "id": "canva52-n",
+      "title": "Woody obstacles",
+      "site": "Site 07",
+      "alt": "A closer view of the Go2 among fallen timber and woody debris.",
+      "widths": [
+        640,
+        1280,
+        1920
+      ],
+      "imageWidth": 1920,
+      "imageHeight": 1080,
+      "aspectRatio": 1.4533538461538462,
+      "crop": {
+        "width": 140.3859564,
+        "height": 114.2528068,
+        "left": -16.4342118,
+        "top": 0
+      }
+    },
+    {
+      "id": "canva52-o",
+      "title": "Ivy-covered ground",
+      "site": "Site 08",
+      "alt": "A side view of the Go2 moving through dense ivy and green vegetation.",
+      "widths": [
+        640,
+        1280,
+        1920
+      ],
+      "imageWidth": 1920,
+      "imageHeight": 1080,
+      "aspectRatio": 1.4533538461538462,
+      "crop": {
+        "width": 148.4803315,
+        "height": 120.8433544,
+        "left": -14.0656416,
+        "top": -20.8449539
+      }
+    },
+    {
+      "id": "canva52-p",
+      "title": "Ferns and leaf litter",
+      "site": "Site 08",
+      "alt": "The Go2 among ferns and leaf litter beneath the trees.",
+      "widths": [
+        640,
+        1280,
+        1600
+      ],
+      "imageWidth": 1600,
+      "imageHeight": 900,
+      "aspectRatio": 1.4533538461538462,
+      "crop": {
+        "width": 122.8703801,
+        "height": 100,
+        "left": -7.4876279,
+        "top": 0
+      }
+    }
+  ],
+  "videos": [
+    {
+      "id": "entrapment-collision",
+      "title": "Collision",
+      "example": 1,
+      "alt": "Collision entrapment example with the Go2 quadruped robot."
+    },
+    {
+      "id": "entrapment-dragging",
+      "title": "Dragging",
+      "example": 2,
+      "alt": "Dragging entrapment example with the Go2 quadruped robot."
+    },
+    {
+      "id": "entrapment-suspension",
+      "title": "Suspension",
+      "example": 3,
+      "alt": "Suspension entrapment example with the Go2 quadruped robot."
+    },
+    {
+      "id": "entrapment-entanglement",
+      "title": "Entanglement",
+      "example": 4,
+      "alt": "Entanglement entrapment example with the Go2 quadruped robot."
+    }
+  ]
+}

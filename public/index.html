@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="ForEnt is a multimodal forest robot entrapment dataset with synchronized RGB-D images, LiDAR, proprioceptive data and third-person video. View entrapment examples and interactive 3D maps.">
+  <title>ForEnt: A multimodal dataset for characterising quadruped robot entrapments in forest environments</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css?v=close-ups">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+  <script type="module" src="./app.js?v=close-ups"></script>
+<link rel="canonical" href="https://gatjungk.github.io/ForEnt-View/">
+<link rel="sitemap" type="application/xml" href="https://gatjungk.github.io/ForEnt-View/sitemap.xml">
+<meta name="google-site-verification" content="qhDga5KuIEODpyx7VHsTm2N3NqaAcP9-_Kj1aY0HjOI">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav aria-label="Main navigation"><a class="wordmark" href="#" aria-label="ForEnt home">ForEnt</a><div><a href="#overview">Overview</a><a href="#entrapments">Entrapment examples</a><a href="#maps">3D LiDAR maps</a></div></nav>
+</header>
+<main id="main">
+  <section class="intro section-wrap" id="terrain" aria-labelledby="page-title">
+    <div class="terrain-panel"><div class="terrain-gallery" id="terrain-gallery" aria-label="Forest traversal photographs arranged in two rows and five columns"></div></div>
+    <div class="paper-header">
+      <h1 id="page-title"><span>ForEnt:</span> A multimodal dataset for characterising quadruped robot entrapments in forest environments</h1>
+      <p class="authors">Natapat Kirdwichai · Tobias Driskelle-Poole · Andrei Sontea · Danesh Tarapore</p>
+      <p class="affiliation"><a href="https://www.southampton.ac.uk/" target="_blank" rel="noopener"><img class="university-logo" src="./media/university-of-southampton.svg" width="1251" height="346" alt="University of Southampton"></a></p>
+      <div class="intro-actions"><a class="button primary" href="https://doi.org/10.5281/zenodo.23802853" target="_blank" rel="noopener">Dataset</a><a class="button primary" href="https://github.com/gatjungk/ForEnt-code" target="_blank" rel="noopener">Code</a><a class="button primary" href="#maps">3D maps</a></div>
+    </div>
+    <hr class="section-divider">
+    <section class="overview" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">Overview</h2>
+      <p>ForEnt provides multimodal recordings of forest traversal with over 140 entrapment cases on the Unitree Go2 EDU quadruped robot across 16 sequences. Collected in Southampton Common, UK, the dataset covers approximately 2.5 km of traversal and includes synchronized RGB-D images, LiDAR, proprioceptive data and third-person video.</p>
+    </section>
+  </section>
+
+  <hr class="section-divider section-wrap">
+
+  <section class="events-section" id="entrapments" aria-labelledby="events-title">
+    <div class="section-wrap">
+      <div class="section-heading"><h2 id="events-title">Entrapment examples</h2></div>
+      <div class="video-grid" id="video-grid"></div>
+
+    </div>
+  </section>
+
+  <hr class="section-divider section-wrap">
+
+  <section class="maps-section section-wrap" id="maps" aria-labelledby="maps-title">
+    <div class="section-heading"><h2 id="maps-title">3D LiDAR maps</h2><p>An example sequence from each site. Trajectories were estimated with Leg-KILO<sup class="reference-marker"><a href="#ref-leg-kilo" aria-label="Reference 1: Leg-KILO">1</a></sup> odometry from the Livox MID-360 LiDAR, body IMU, joint-state and foot-force measurements, then refined by pose-graph optimisation in GTSAM<sup class="reference-marker"><a href="#ref-gtsam" aria-label="Reference 2: Factor graphs for robot perception">2</a></sup>. MID-360 points were transformed with these poses, with the rotation within each scan taken from the LiDAR gyroscope, and human operators were removed with DUFOMap<sup class="reference-marker"><a href="#ref-dufomap" aria-label="Reference 3: DUFOMap">3</a></sup>. The 5 cm voxel maps (map.pcd) and the raw MID-360 scans (.mcap) are provided for each sequence in the dataset.</p></div>
+    <div class="explorer" id="explorer">
+      <div class="viewer-panel">
+        <div class="viewer-header"><h3 class="viewer-site-number" id="viewer-site-number">Site 02 · Sequence 1</h3><div class="view-tools"><div class="view-switch" role="group" aria-label="Point cloud view"><button id="view-close" aria-pressed="true">Unvoxelised 12 × 12 m</button><button id="view-voxel" aria-pressed="false">5 cm voxels</button></div><select id="site-select" aria-label="Collection site"></select><button id="reset-view" aria-label="Reset camera">Reset view</button></div></div>
+        <div class="viewport" id="viewport" tabindex="0" role="region" aria-label="Interactive 3D point cloud. Drag to rotate, right-drag or Shift-drag to pan. Focus the map to zoom with the scroll wheel. Arrow keys pan; plus and minus zoom; R resets.">
+          <img id="map-fallback" class="map-fallback" alt="" hidden>
+          <div class="viewer-message" id="viewer-message" role="status"><span class="loading-ring"></span><span>Loading map…</span></div>
+          <div class="trajectory-key"><span class="route-line"></span> Estimated trajectory <span class="flag-line"></span><span>Flagged interval</span></div>
+          <div class="height-legend" id="height-scale" role="img" aria-label="Point height colour scale"><span class="legend-title">Height (m)</span><div class="legend-body"><div class="legend-ramp"></div><div class="legend-ticks"><span id="legend-top">4 m</span><span id="legend-middle">2 m</span><span id="legend-bottom">0 m</span></div></div></div>
+        </div>
+        <div class="viewer-controls"><div class="cutoff-control"><div class="control-label"><label for="height-cutoff">Maximum height</label><div class="height-value"><input id="height-number" max="4" type="number" step="0.1" value="4" aria-label="Maximum visible height in metres"><span>m</span></div></div><input type="range" id="height-cutoff" min="-2" max="4" step="0.1" value="4"><div class="cutoff-caption"><span id="cutoff-caption">Height relative to sequence origin</span></div></div><div class="secondary-controls"><button class="share-view" id="share-view" title="Copy link to this view">Share view ↗</button></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="references-section section-wrap" id="references" aria-labelledby="references-title">
+    <div class="section-heading"><h2 id="references-title">References</h2></div>
+    <ol class="reference-list">
+      <li id="ref-leg-kilo">Ou, G., Li, D. &amp; Li, H. Leg-KILO: Robust kinematic-inertial-lidar odometry for dynamic legged robots. <em>IEEE Robot. Autom. Lett.</em> <strong>9</strong>, 8194–8201 (2024). <a href="https://doi.org/10.1109/LRA.2024.3440730" target="_blank" rel="noopener">https://doi.org/10.1109/LRA.2024.3440730</a>.</li><li id="ref-gtsam">Dellaert, F. &amp; Kaess, M. Factor graphs for robot perception. <em>Found. Trends Robot.</em> <strong>6</strong>, 1–139 (2017). <a href="https://doi.org/10.1561/2300000043" target="_blank" rel="noopener">https://doi.org/10.1561/2300000043</a>.</li><li id="ref-dufomap">Duberg, D., Zhang, Q., Jia, M. &amp; Jensfelt, P. DUFOMap: Efficient dynamic awareness mapping. <em>IEEE Robot. Autom. Lett.</em> <strong>9</strong>, 5038–5045 (2024). <a href="https://doi.org/10.1109/LRA.2024.3387658" target="_blank" rel="noopener">https://doi.org/10.1109/LRA.2024.3387658</a>.</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="section-wrap"><p>ForEnt · University of Southampton · Dataset licensed under CC BY 4.0</p></div></footer>
+<dialog id="image-dialog"><button class="dialog-close" aria-label="Close full-size image">×</button><div id="dialog-frame"><img id="dialog-image" alt=""></div><p id="dialog-caption"></p></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="noscript">Enable JavaScript to browse the field media and interactive maps. The <a href="https://doi.org/10.5281/zenodo.23802853">dataset is also available on Zenodo</a>.</p></noscript>
+</body></html>

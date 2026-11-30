@@ -1,0 +1,14 @@
+/*
+!/.gitignore
+!/.github/
+!/public/
+/public/media/*
+!/public/media/canva52-*.webp
+!/public/media/entrapment-*.mp4
+!/public/media/entrapment-*-1280.webp
+!/public/media/university-of-southampton.svg
+/public/maps/**/*-medium.bin.gz
+/public/maps/**/*-voxel-*.bin.gz
+/public/maps/**/voxel-preview.bin.gz
+/public/maps/**/voxels.json
+/public/maps/**/preview.bin.gz
