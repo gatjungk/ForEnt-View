@@ -25,7 +25,7 @@ function media(content){
       const full=$('dialog-image'),frame=$('dialog-frame');
       full.src=`./media/${item.id}-${widths[widths.length-1]}.webp`;full.alt=item.alt;
       applyCrop(full,frame,item);frame.style.width=`min(88vw,${76*(item.aspectRatio||16/9)}dvh,1400px)`;
-      $('dialog-caption').textContent=`${item.title} · ${item.site}`;dialog.showModal();
+      $('dialog-caption').textContent=`${item.title} \u00b7 ${item.site}`;dialog.showModal();
     };
     figure.append(button);$('terrain-gallery').append(figure);
   }
@@ -33,14 +33,14 @@ function media(content){
   for(const item of content.videos){
     const article=el('article','video-card'),frame=el('div','video-frame');const video=el('video');video.preload='none';video.playsInline=true;video.muted=true;video.poster=`./media/${item.id}-1280.webp`;video.setAttribute('aria-label',`${item.title} example. Silent video.`);
     const play=el('button','video-play');play.setAttribute('aria-label',`Play ${item.title}`);const poster=el('img');poster.src=video.poster;poster.alt=item.alt;poster.loading='lazy';poster.width=1920;poster.height=1080;
-    play.append(poster,el('span','play-circle','▶'));
+    play.append(poster,el('span','play-circle','\u25b6'));
     play.onclick=async()=>{document.querySelectorAll('video').forEach(v=>{if(v!==video)v.pause();});if(!video.src)video.src=`./media/${item.id}.mp4`;video.controls=true;play.hidden=true;try{await video.play();}catch{play.hidden=false;toast('Video could not play. Select play to try again.');}};
     video.addEventListener('play',()=>document.querySelectorAll('video').forEach(v=>{if(v!==video)v.pause();}));
     video.addEventListener('error',()=>{play.hidden=false;toast('The video could not load. Please try again.');});
     const info=el('div','video-info');info.append(el('h3','',`${item.title} example`));frame.append(video,play);article.append(info,frame);$('video-grid').append(article);
     new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)video.pause();}).observe(video);
   }
-  if(content.paperUrl){const a=el('a','text-link','Read the paper ↗');a.href=content.paperUrl;a.target='_blank';a.rel='noopener';document.querySelector('.intro-actions').append(a);}
+  if(content.paperUrl){const a=el('a','text-link','Read the paper \u2197');a.href=content.paperUrl;a.target='_blank';a.rel='noopener';document.querySelector('.intro-actions').append(a);}
 }
 
 let viewer,selectedSite,viewerPromise,mode;let initial=true;const catalogues={};
@@ -48,7 +48,7 @@ const params=new URLSearchParams(location.search);
 const requestedSite=Number(params.get('site'))||null;
 const requestedHeight=params.has('height')?Number(params.get('height')):null;
 const camera=params.has('camera')?params.get('camera').split(',').map(Number):null;
-const views={close:{base:'patches',caption:'Height relative to sequence origin'},voxel:{base:'maps',caption:'Height relative to sequence origin · Limited to 4 m for visibility'}};
+const views={close:{base:'patches',caption:'Height relative to sequence origin'},voxel:{base:'maps',caption:'Height relative to sequence origin \u00b7 Limited to 4 m for visibility'}};
 const heights={close:99,voxel:2};
 const startMode=views[params.get('view')]?params.get('view'):params.has('site')?'voxel':'close';
 if(Number.isFinite(requestedHeight))heights[startMode]=startMode==='voxel'?Math.min(4,requestedHeight):requestedHeight;
@@ -62,7 +62,7 @@ async function ensureViewer(){
 async function select(site){
   selectedSite=site;
   $('site-select').value=String(site.site);
-  $('viewer-site-number').textContent=`Site ${String(site.site).padStart(2,'0')} · Sequence 1`;
+  $('viewer-site-number').textContent=`Site ${String(site.site).padStart(2,'0')} \u00b7 Sequence 1`;
   try{const v=await ensureViewer();if(selectedSite!==site)return;const useCamera=initial?camera:null;initial=false;await v.load(site,{height:heights[mode],camera:useCamera,base:views[mode].base});}
   catch(error){const box=$('viewer-message');box.className='viewer-message error';box.replaceChildren(el('p','','Interactive 3D is unavailable in this browser. The map preview and dataset download remain available.'));console.error(error);}
 }

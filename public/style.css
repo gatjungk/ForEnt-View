@@ -209,6 +209,22 @@ dialog p{padding:10px 5px;font-size:13px}
 .intro>.section-divider+.overview{margin-top:38px}
 @media(max-width:760px){.intro>.section-divider{margin-top:10px}.intro>.section-divider+.overview{margin-top:30px}}
 
+.announcements-section{padding-bottom:58px;scroll-margin-top:28px}
+.announcements-board{border:1px solid var(--line);border-radius:12px;padding:30px 32px 26px;background:#fff;box-shadow:0 2px 4px #242b3908}
+.announcements-board .section-heading{margin-bottom:24px}
+.announcement-list{list-style:none;padding:0;margin:0}
+.announcement-list li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:24px;padding:19px 20px;border-left:3px solid #edf0ee}
+.announcement-list li+li{border-top:1px solid #edf0ee}
+.announcement-list li:first-child{border-left-color:var(--green);background:#f3f7f4}
+.announcement-label{font-size:14px;line-height:1.8;color:var(--muted);padding-top:2px;font-variant-numeric:tabular-nums}
+.announcement-label time{display:block;margin-top:3px;font-size:12px;line-height:1.6;color:#69736e;white-space:nowrap}
+.announcement-list p{font-size:16px;line-height:1.8}
+.announcement-list a{color:var(--green);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.announcement-list a:hover{color:var(--green-hover)}
+.file-name{font-family:Consolas,"Courier New",monospace;font-size:.92em}
+@media(max-width:760px){.announcements-section{padding-bottom:34px}.announcements-board{padding:24px 18px 18px}.announcement-list li{grid-template-columns:105px minmax(0,1fr);gap:16px;padding:16px 14px}}
+@media(max-width:520px){.announcements-board{padding:24px 12px 14px}.announcement-list li{grid-template-columns:1fr;gap:4px}.announcement-label{padding-top:0}}
+
 .reference-marker{font-size:.7em;line-height:0;margin-left:2px}
 .reference-marker a,.reference-list a{color:var(--green)}
 .references-section{border-top:1px solid var(--line);padding-top:38px;padding-bottom:46px}

@@ -72,15 +72,15 @@ ShaderLib[ 'line' ] = {
 
 		float trimSegmentAlpha( const in vec4 start, const in vec4 end ) {
 
-			// compute the interpolation factor needed to trim the segment so it terminates
-			// between the camera plane and the near plane
 
-			// conservative estimate of the near plane
-			float a = projectionMatrix[ 2 ][ 2 ]; // 3nd entry in 3th column
-			float b = projectionMatrix[ 3 ][ 2 ]; // 3nd entry in 4th column
 
-			// we need different nearEstimate formula for reversed and default depth buffer
-			// a is positive with a reversed depth buffer so it can be used for controlling the code flow
+
+
+			float a = projectionMatrix[ 2 ][ 2 ];
+			float b = projectionMatrix[ 3 ][ 2 ];
+
+
+
 			float nearEstimate = ( a > 0.0 ) ? ( - b / ( a + 1.0 ) ) : ( - 0.5 * b / a );
 
 			return ( nearEstimate - start.z ) / ( end.z - start.z );
@@ -97,7 +97,7 @@ ShaderLib[ 'line' ] = {
 
 			float aspect = resolution.x / resolution.y;
 
-			// camera space
+
 			vec4 start = modelViewMatrix * vec4( instanceStart, 1.0 );
 			vec4 end = modelViewMatrix * vec4( instanceEnd, 1.0 );
 
@@ -119,12 +119,12 @@ ShaderLib[ 'line' ] = {
 
 			#endif
 
-			// special case for perspective projection, and segments that terminate either in, or behind, the camera plane
-			// clearly the gpu firmware has a way of addressing this issue when projecting into ndc space
-			// but we need to perform ndc-space calculations in the shader, so we must address this issue directly
-			// perhaps there is a more elegant solution -- WestLangley
 
-			bool perspective = ( projectionMatrix[ 2 ][ 3 ] == - 1.0 ); // 4th entry in the 3rd column
+
+
+
+
+			bool perspective = ( projectionMatrix[ 2 ][ 3 ] == - 1.0 );
 
 			if ( perspective ) {
 
@@ -161,18 +161,18 @@ ShaderLib[ 'line' ] = {
 
 			#endif
 
-			// clip space
+
 			vec4 clipStart = projectionMatrix * start;
 			vec4 clipEnd = projectionMatrix * end;
 
-			// ndc space
+
 			vec3 ndcStart = clipStart.xyz / clipStart.w;
 			vec3 ndcEnd = clipEnd.xyz / clipEnd.w;
 
-			// direction
+
 			vec2 dir = ndcEnd.xy - ndcStart.xy;
 
-			// account for clip-space aspect ratio
+
 			dir.x *= aspect;
 			dir = normalize( dir );
 
@@ -184,21 +184,21 @@ ShaderLib[ 'line' ] = {
 				vec3 worldFwd = cross( worldDir, worldUp );
 				worldPos = position.y < 0.5 ? start: end;
 
-				// height offset
+
 				float hw = linewidth * 0.5;
 				worldPos.xyz += position.x < 0.0 ? hw * worldUp : - hw * worldUp;
 
-				// don't extend the line if we're rendering dashes because we
-				// won't be rendering the endcaps
+
+
 				#ifndef USE_DASH
 
-					// cap extension
+
 					worldPos.xyz += position.y < 0.5 ? - hw * worldDir : hw * worldDir;
 
-					// add width to the box
+
 					worldPos.xyz += worldFwd * hw;
 
-					// endcaps
+
 					if ( position.y > 1.0 || position.y < 0.0 ) {
 
 						worldPos.xyz -= worldFwd * 2.0 * hw;
@@ -207,25 +207,25 @@ ShaderLib[ 'line' ] = {
 
 				#endif
 
-				// project the worldpos
+
 				vec4 clip = projectionMatrix * worldPos;
 
-				// shift the depth of the projected points so the line
-				// segments overlap neatly
+
+
 				vec3 clipPose = ( position.y < 0.5 ) ? ndcStart : ndcEnd;
 				clip.z = clipPose.z * clip.w;
 
 			#else
 
 				vec2 offset = vec2( dir.y, - dir.x );
-				// undo aspect ratio adjustment
+
 				dir.x /= aspect;
 				offset.x /= aspect;
 
-				// sign flip
+
 				if ( position.x < 0.0 ) offset *= - 1.0;
 
-				// endcaps
+
 				if ( position.y < 0.0 ) {
 
 					offset += - dir;
@@ -236,16 +236,16 @@ ShaderLib[ 'line' ] = {
 
 				}
 
-				// adjust for linewidth
+
 				offset *= linewidth;
 
-				// adjust for clip-space to screen-space conversion // maybe resolution should be based on viewport ...
+
 				offset /= resolution.y;
 
-				// select end
+
 				vec4 clip = ( position.y < 0.5 ) ? clipStart : clipEnd;
 
-				// back to clip space
+
 				offset *= clip.w;
 
 				clip.xy += offset;
@@ -254,7 +254,7 @@ ShaderLib[ 'line' ] = {
 
 			gl_Position = clip;
 
-			vec4 mvPosition = ( position.y < 0.5 ) ? start : end; // this is an approximation
+			vec4 mvPosition = ( position.y < 0.5 ) ? start : end;
 
 			#include <logdepthbuf_vertex>
 			#include <clipping_planes_vertex>
@@ -341,15 +341,15 @@ ShaderLib[ 'line' ] = {
 
 			#ifdef USE_DASH
 
-				if ( vUv.y < - 1.0 || vUv.y > 1.0 ) discard; // discard endcaps
+				if ( vUv.y < - 1.0 || vUv.y > 1.0 ) discard;
 
-				if ( mod( vLineDistance + dashOffset, dashSize + gapSize ) > dashSize ) discard; // todo - FIX
+				if ( mod( vLineDistance + dashOffset, dashSize + gapSize ) > dashSize ) discard;
 
 			#endif
 
 			#ifdef WORLD_UNITS
 
-				// Find the closest points on the view ray and the line segment
+
 				vec3 rayEnd = normalize( worldPos.xyz ) * 1e5;
 				vec3 lineDir = worldEnd - worldStart;
 				vec2 params = closestLineToLine( worldStart, worldEnd, vec3( 0.0, 0.0, 0.0 ), rayEnd );
@@ -383,7 +383,7 @@ ShaderLib[ 'line' ] = {
 
 				#ifdef USE_ALPHA_TO_COVERAGE
 
-					// artifacts appear on some hardware if a derivative is taken within a conditional
+
 					float a = vUv.x;
 					float b = ( vUv.y > 0.0 ) ? vUv.y - 1.0 : vUv.y + 1.0;
 					float len2 = a * a + b * b;

@@ -132,7 +132,7 @@ export class ForestViewer {
   }
   async load(site,{height=2,camera=null,base='maps'}={}){
     const generation=++this.generation;this.abort?.abort();this.abort=new AbortController();this.clear();this.resetWorker();this.site=site;this.base=base;this.meta=null;
-    const box=$('viewer-message');box.hidden=false;box.className='viewer-message';box.innerHTML='<span class="loading-ring"></span><span>Loading map…</span>';
+    const box=$('viewer-message');box.hidden=false;box.className='viewer-message';box.innerHTML='<span class="loading-ring"></span><span>Loading map\u2026</span>';
     $('map-fallback').hidden=base!=='maps';if(base==='maps'){$('map-fallback').src=`./maps/${site.id}/thumbnail.webp?v=default2`;$('map-fallback').alt=`Top-down preview of Site ${site.site} and its estimated route`;}
     try{
       const responses=await Promise.all([fetch(`./${base}/${site.id}/metadata.json`,{signal:this.abort.signal}),fetch(`./${base}/${site.id}/trajectory.json`,{signal:this.abort.signal})]);
@@ -165,7 +165,7 @@ export class ForestViewer {
             if(generation!==this.generation||failed)return;
             if(positions.length){const object=new THREE.Points(this.geometry(positions),this.materials[0]);this.scene.add(object);this.tiles.push({object});this.loadedPoints+=positions.length/3;}
             done++;$('map-fallback').hidden=true;
-            box.querySelector('span:last-child').textContent=`Loading full-resolution map… ${Math.round(done/queue.length*100)}%`;
+            box.querySelector('span:last-child').textContent=`Loading full-resolution map\u2026 ${Math.round(done/queue.length*100)}%`;
             this.dirty=true;
           }catch(error){failed=true;throw error;}
         }
