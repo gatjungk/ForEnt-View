@@ -15,10 +15,10 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,s
 img,video{display:block;width:100%}
 .section-wrap{width:min(1120px,calc(100% - 48px));margin:auto}
 .site-header{position:sticky;top:0;z-index:10;border-bottom:1px solid #1112;background:#ffffffeb;backdrop-filter:saturate(160%) blur(18px)}
-.site-header nav{width:min(1120px,calc(100% - 48px));height:60px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:25px}
-.wordmark{display:flex;align-items:center;gap:7px;font-size:18px;font-weight:750;letter-spacing:-.035em;color:var(--ink)}
-.site-header nav>div{display:flex;gap:26px}
-.site-header nav>div a{font-size:14px;font-weight:500;color:#494b51}
+.site-header nav{width:calc(100% - 48px);height:56px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.wordmark{display:flex;align-items:center;gap:7px;font-size:19px;font-weight:750;letter-spacing:-.035em;color:var(--ink)}
+.site-header nav>div{display:flex;gap:28px}
+.site-header nav>div a{font-size:16px;font-weight:500;color:#494b51}
 .paper-header{text-align:center;max-width:1040px;margin:0 auto;padding:54px 0 45px}
 h1{font-size:clamp(30px,3.1vw,44px);font-weight:750;line-height:1.23;letter-spacing:-1.3px;color:#111}
 h1>span{color:var(--green)}
@@ -228,11 +228,12 @@ dialog p{padding:10px 5px;font-size:13px}
 
 .reference-marker{font-size:.7em;line-height:0;margin-left:2px}
 .reference-marker a,.reference-list a{color:var(--green)}
-.references-section{border-top:1px solid var(--line);padding-top:38px;padding-bottom:46px}
-.reference-list{max-width:960px;margin:0 auto;padding-left:24px;font-size:14px;line-height:1.85}
-.reference-list li{padding-left:6px;scroll-margin-top:90px}
+.references-section{border-top:1px solid var(--line);padding-block:36px}
+.references-section .section-heading{text-align:left;margin:0}
+.references-section .section-heading h2{font-size:24px;line-height:1.1}
+.reference-list{margin:14px 0;padding-left:20px;font-size:14px;line-height:1.65;color:var(--muted)}
+.reference-list li{margin-top:12px;padding-left:6px;scroll-margin-top:90px}
 .reference-list a{overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:760px){.references-section{padding-top:30px;padding-bottom:34px}.reference-list{font-size:13px}}
 .view-switch{display:flex;border:1px solid #cbd3dd;border-radius:2px;overflow:hidden}
 .view-tools .view-switch button{border:0;border-radius:0;background:#fff;padding:7px 11px;font-size:13px;color:var(--muted);white-space:nowrap}
 .view-tools .view-switch button+button{border-left:1px solid #cbd3dd}
@@ -254,6 +255,16 @@ dialog p{padding:10px 5px;font-size:13px}
 .view-tools .view-switch button{border-radius:20px;background:transparent}
 .view-tools .view-switch button+button{border:0}
 .view-tools .view-switch button[aria-pressed=true]{background:white;color:var(--green);box-shadow:0 1px 5px #1112}
+@media(min-width:1051px){
+.terrain-panel .terrain-gallery{gap:1.6px}
+.intro .paper-header{width:100%;max-width:1120px;padding:clamp(24px,5vh,42px) 0}
+.paper-header h1{font-size:clamp(35px,3.35vw,40px)}
+.authors{margin-top:22px;column-gap:20px}
+.affiliation{margin-top:18px;line-height:0}
+.university-logo{width:168px}
+.intro-actions{margin-top:22px}
+.intro-actions .button{font-size:14px;min-height:44px;padding:7px 20px}
+}
 @media(max-width:760px){
 .authors{font-size:13px;max-width:340px;margin:22px auto 0;gap:5px 14px}
 .site-header nav>div a{font-size:12px}
